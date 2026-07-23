@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MultiMente - El Súper Desafío Matemático</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- PANTALLA 1: INICIO DE SESIÓN -->
+    <div id="screen-login" class="screen active">
+        <h1>MultiMente 🧠</h1>
+        <h2 style="font-size: 1.2rem; color: #64748b; margin-top: -15px; margin-bottom: 30px;">El Súper Desafío Matemático</h2>
+        <div class="form-group">
+            <label for="username">Nombre del Aventurero/a:</label>
+            <input type="text" id="username" maxlength="20" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{6,20}" placeholder="Escribe tu supernombre aquí..." autocomplete="off">
+        </div>
+        <div class="button-row">
+            <button id="btn-back-main" class="secondary-button">Volver a otro juego</button>
+            <button id="btn-to-config">¡Comenzar Desafío!</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: CONFIGURACIÓN -->
+    <div id="screen-config" class="screen">
+        <div class="config-header">
+            <button id="btn-back-config" class="corner-button">Volver</button>
+            <h2>Configura tu Desafío</h2>
+        </div>
+        <div class="form-group">
+            <label for="cfg-exercises">Cantidad de ejercicios:</label>
+            <select id="cfg-exercises">
+                <option value="20">20 Ejercicios</option>
+                <option value="40">40 Ejercicios</option>
+                <option value="80">80 Ejercicios</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="cfg-digits-1">Dígitos del Multiplicando (Arriba):</label>
+            <select id="cfg-digits-1">
+                <option value="2">2 dígitos (ej. 45)</option>
+                <option value="3" selected>3 dígitos (ej. 345)</option>
+                <option value="4">4 dígitos (ej. 1234)</option>
+                <option value="5">5 dígitos (ej. 12345)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="cfg-digits-2">Dígitos del Multiplicador (Abajo):</label>
+            <select id="cfg-digits-2">
+                <option value="1">1 dígito (ej. 3)</option>
+                <option value="2" selected>2 dígitos (ej. 23)</option>
+                <option value="3">3 dígitos (ej. 123)</option>
+                <option value="4">4 dígitos (ej. 1234)</option>
+            </select>
+        </div>
+        <button id="btn-start-game" style="background: linear-gradient(135deg, var(--success) 0%, #009473 100%); box-shadow: 0 6px 12px rgba(0, 184, 148, 0.3);">¡Iniciar Juego!</button>
+    </div>
+
+    <!-- PANTALLA 3: JUEGO -->
+    <div id="screen-game" class="screen">
+        <div class="game-header">
+            <button id="btn-return-to-config" class="corner-button">Volver</button>
+            <span id="game-progress">Ejercicios: 1/10</span>
+            <span id="game-score" style="color: var(--primary-dark)">Puntos: 0</span>
+        </div>
+
+        <div class="notebook-area">
+            <div class="math-vertical">
+                <div class="multiplication-sign">×</div>
+                <div id="num-multiplicando" class="factor-row">345</div>
+                <div id="num-multiplicador-row" class="factor-row"><span id="num-multiplicador">23</span></div>
+                <div class="linea-operacion"></div>
+            </div>
+
+            <div class="interactive-rows" id="dynamic-inputs">
+                <!-- Entradas dinámicas de productos parciales y totales -->
+            </div>
+        </div>
+
+        <div id="feedback-message" class="feedback-box"></div>
+        <button id="btn-action">Verificar Respuestas</button>
+    </div>
+
+    <!-- PANTALLA 4: RESULTADOS -->
+    <div id="screen-results" class="screen">
+        <h2>¡Desafío Terminado!</h2>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="label-card">Jugador</div><div class="value" id="res-name">-</div></div>
+            <div class="stat-card"><div class="label-card">Puntaje Final</div><div class="value" id="res-score">0</div></div>
+            <div class="stat-card"><div class="label-card">Aciertos / Errores</div><div class="value" id="res-accuracy">0 / 0</div></div>
+            <div class="stat-card"><div class="label-card">Efectividad</div><div class="value" id="res-percent">0%</div></div>
+            <div class="stat-card" style="grid-column: span 2; border-top-color: #a855f7;"><div class="label-card">Tiempo Total</div><div class="value" id="res-time">0s</div></div>
+        </div>
+
+        <h3>Historial de Operaciones</h3>
+        <div class="table-container">
+            <table id="table-report">
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Operación</th>
+                        <th>Tu Respuesta</th>
+                        <th>Correcta</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <button id="btn-restart" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); box-shadow: 0 6px 12px rgba(108, 92, 231, 0.3);">Jugar de nuevo</button>
+    </div>
+</div>
+
+<div id="celebration-overlay" class="celebration-overlay hidden" aria-hidden="true">
+    <div id="confetti-container" class="confetti-container"></div>
+    <div id="balloon-container" class="balloon-container"></div>
+    <div class="completion-card">
+        <h1>¡Felicidades!</h1>
+        <p class="completion-text" id="completion-phrase">Cerraste el desafío con mucho talento.</p>
+        <ul class="completion-stats">
+            <li id="overlay-corrects"></li>
+            <li id="overlay-wrongs"></li>
+            <li id="overlay-percent"></li>
+        </ul>
+        <div class="completion-actions">
+            <button id="overlay-restart">Inicio</button>
+            <button id="overlay-back" class="secondary-button">Volver</button>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

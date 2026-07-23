@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Multiplicación Educativo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <section id="view-login" class="view active" aria-label="Inicio de sesión">
+            <div class="login-card login-card--special">
+                <h1>👋 ¡Bienvenido!</h1>
+                <p class="subtitle">Ingresa tu nombre para comenzar a practicar</p>
+                <label class="sr-only" for="username">Nombre o alias</label>
+                <input id="username" type="text" maxlength="20" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{6,20}" placeholder="Tu nombre o alias" autocomplete="off">
+                <p class="login-note">Solo letras y espacios, entre 6 y 20 caracteres.</p>
+                <button id="start-login">Continuar</button>
+                <button id="btn-open-advanced" style="margin-top: 12px; background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);">Juego avanzado</button>
+            </div>
+        </section>
+
+        <section id="view-setup" class="view" aria-label="Selección de tablas">
+            <h1>🎯 Selecciona las tablas</h1>
+            <p class="subtitle">Elige una o más tablas para ponerte a prueba</p>
+
+            <div class="grid-tablas" id="tabla-options"></div>
+            <p id="tabla-seleccionadas" class="help-text">Selecciona al menos una tabla para comenzar.</p>
+            <p class="help-text">Cada tabla usa multiplicadores del 1 al 12; el juego genera valores distintos por tabla.</p>
+            <p id="setup-error" class="help-text"></p>
+            <div class="button-row">
+                <button id="back-to-login" class="secondary-button">Volver al inicio</button>
+                <button id="start-game">¡Empezar juego!</button>
+            </div>
+        </section>
+
+        <section id="view-game" class="view" aria-label="Juego de multiplicación">
+            <button id="return-game" class="corner-button">Volver</button>
+            <button id="return-home" class="corner-button corner-button--home">Volver inicio</button>
+                <div class="progress">
+                    <div class="bar" id="bar"></div>
+                    <span class="progress-label" id="progress-label">0%</span>
+                </div>
+                <div class="info-bar">
+                    <div class="info-item">👤 <strong id="display-user">-</strong></div>
+                    <div class="info-item">⭐ <strong id="pts">0</strong> pts</div>
+                </div>
+
+            <div class="info-bar secondary">
+                <div class="info-item">📋 Tabla activa: <strong id="tabla">-</strong></div>
+                <div class="info-item">Pregunta <strong id="num">1</strong> de <strong id="total-preg">-</strong></div>
+            </div>
+
+            <div class="box" id="preg">-</div>
+
+            <div class="operation-panel-title">Desglose visual</div>
+            <div class="operation-layout">
+                <div class="operation-area">
+                    <div class="bloque-operacion" id="operacion-wrapper">
+                        <div class="desglose-grid" id="desglose-grid"></div>
+                        <div class="desglose-grid nivel-2 hidden" id="desglose-grid-2"></div>
+                    </div>
+                    <p id="desglose-text" class="desglose-text"></p>
+                </div>
+
+                <aside class="answer-panel">
+                    <p class="answer-label">Responde aquí</p>
+                    <div class="answer-note">Completa cada casilla del desglose. Luego valida los grupos y finalmente escribe el resultado total.</div>
+                    <div class="answer-boxes">
+                        <button id="submit-answer">Validar grupos</button>
+                    </div>
+                    <div class="final-answer-row hidden" id="final-answer-row">
+                        <input id="final-answer" type="number" placeholder="Resultado total" min="0" aria-label="Resultado total">
+                        <button id="submit-final">Enviar resultado</button>
+                    </div>
+                    <p id="msg" class="message"></p>
+                </aside>
+            </div>
+        </section>
+    </div>
+
+    <div id="celebration-overlay" class="hidden" aria-hidden="true">
+        <div id="confetti-container"></div>
+        <div id="balloon-container"></div>
+        <div class="completion-card" id="completion-card">
+            <h1>¡Felicidades!</h1>
+            <p class="completion-text" id="completion-phrase">Has terminado el juego.</p>
+            <ul class="completion-stats">
+                <li id="stat-corrects"></li>
+                <li id="stat-mistakes"></li>
+                <li id="stat-streak"></li>
+            </ul>
+            <div class="completion-actions">
+                <button id="return-setup">Volver</button>
+                <button id="play-again">Inicio</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
